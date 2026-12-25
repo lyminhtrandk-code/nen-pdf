@@ -1,0 +1,21 @@
+{
+  "name": "nen-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs",
+    "nen": "node cli.mjs"
+  },
+  "dependencies": {
+    "@jsquash/jpeg": "^1.6.0",
+    "mupdf": "^1.28.6"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

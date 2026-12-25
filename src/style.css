@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f3, #131816);
+  --card: light-dark(#fff, #1c2320);
+  --ink: light-dark(#17211d, #e8eeea);
+  --soft: light-dark(#566159, #9fada5);
+  --line: light-dark(#d3dbd5, #35403a);
+  --main: light-dark(#115e4b, #6fd0b1);
+  --on-main: light-dark(#fff, #0c2019);
+  --tint: light-dark(#e3f0ea, #20352d);
+  --bad: light-dark(#a92b1d, #ff9c8c);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { width: 100%; max-width: 780px; margin: 0 auto; padding: 48px 20px 32px; flex: 1; }
+h1 { font-size: 2.4rem; line-height: 1.1; margin: 0 0 8px; letter-spacing: -.02em; }
+header p { margin: 0 0 32px; color: var(--soft); }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+.level { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 0 10px; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.level input { margin: 5px 0 0; accent-color: var(--main); }
+.level b { font-weight: 600; }
+.level span { grid-column: 2; color: var(--soft); font-size: .9rem; }
+.level:has(:checked) { border-color: var(--main); background: var(--tint); }
+#drop { display: grid; justify-items: center; gap: 2px; padding: 40px 20px; text-align: center; border: 2px dashed var(--main); border-radius: 12px; background: var(--card); cursor: pointer; }
+#drop strong { font-size: 1.2rem; color: var(--main); }
+#drop span { color: var(--soft); }
+#drop.over { background: var(--tint); }
+#pick { position: absolute; opacity: 0; width: 1px; height: 1px; }
+:focus-visible, #drop:focus-within, .level:focus-within { outline: 3px solid var(--main); outline-offset: 2px; }
+#files { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+#files li { padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.status { color: var(--soft); font-variant-numeric: tabular-nums; }
+.status b { color: var(--ink); }
+.status.bad { color: var(--bad); }
+progress { width: 100%; height: 8px; margin-top: 10px; accent-color: var(--main); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions:empty { display: none; }
+button, .btn, .actions input { font: inherit; padding: 8px 16px; min-height: 42px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+button, .btn { cursor: pointer; }
+button:hover { border-color: var(--main); }
+button:disabled { opacity: .4; cursor: default; }
+.btn { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 600; }
+footer { padding: 20px; text-align: center; color: var(--soft); font-size: .875rem; }
+footer a { color: inherit; }
+dialog { width: min(1100px, 96vw); height: 94vh; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: #000a; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.bar h2 { font-size: 1.1rem; margin: 0; }
+.pager { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.split { display: flex; align-items: center; gap: 12px; padding: 8px 16px; font-size: .9rem; white-space: nowrap; }
+.split input { flex: 1; min-width: 0; accent-color: var(--main); }
+.stage { flex: 1; overflow: auto; background: var(--bg); }
+#sheet { position: relative; width: 100%; --at: 50%; }
+#sheet.loading img { opacity: .35; }
+#sheet img { display: block; width: 100%; }
+#before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+#sheet::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 2px; background: var(--main); }
+@media (max-width: 560px) {
+  main { padding-top: 28px; }
+  fieldset { grid-template-columns: 1fr; }
+  .bar h2 { display: none; }
+}
